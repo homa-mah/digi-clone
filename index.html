@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+
+<html class="overflow-x-clip" dir="rtl" lang="fa">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>دیجی کالا</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { digikala: ['digikala', 'sans-serif'] },
+        keyframes: {
+          slide: {
+            '0%, 15%':   { transform: 'translateX(0)' },
+            '25%, 40%':  { transform: 'translateX(25%)' },
+            '50%, 65%':  { transform: 'translateX(50%)' },
+            '75%, 90%':  { transform: 'translateX(75%)' },
+            '100%':      { transform: 'translateX(0)' },
+          },
+        },
+        animation: { slide: 'slide 20s infinite' },
+      },
+    },
+  };
+</script>
+<style>
+  @font-face {
+    font-family: "digikala";
+    src: url("./Fonts/iranyekanwebregular.b95439c1.26xpsrtw74cat.woff") format("woff");
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "digikala";
+    src: url("./Fonts/iranyekanwebbold.e298fdc6.32p70333a8ifw.woff") format("woff");
+    font-weight: 700;
+    font-style: normal;
+  }
+</style>
+<style type="text/tailwindcss">
+  @layer base {
+    * { box-sizing: content-box; outline: 0; }
+  }
+</style>
+<link href="./swiper/swiper-bundle.min.css" rel="stylesheet"/>
+<script src="./swiper/swiper-bundle.min.js"></script>
+<style>
+  :root { --swiper-navigation-size: 14px; --swiper-navigation-color: #333; }
+  .swiper-button-next, .swiper-button-prev {
+    background: #fff; border-radius: 50%; box-shadow: 0 1px 6px rgba(0,0,0,.3);
+    width: 32px; height: 32px; margin-top: -16px;
+  }
+  .swiper-button-next::after, .swiper-button-prev::after { font-size: 14px; font-weight: 700; }
+</style>
+</head>
+<body class="font-digikala bg-white overflow-x-clip">
+<!--top banner-->
+<div class="w-full h-[450px] fixed top-0 z-10 pointer-events-none">
+<div class="bg-white w-full h-[60px] pointer-events-auto">
+<img class="w-full h-[60px]" src="./Images/tbanner.gif"/>
+</div>
+<!--header--> 
+<header class="box-border bg-white w-full h-[60px] flex justify-between items-center px-[15px] pointer-events-auto">
+<div class="w-1/2 flex justify-center items-center gap-[50px]">
+<div>
+<img alt="" class="w-full h-[30px] mr-[70px] cursor-pointer" src="./Images/bannerDigi.svg"/>
+</div>
+<div class="w-[70%] h-10 bg-[#f0f0f1] flex rounded-[30px] items-center mr-[30px] transition-colors duration-200 hover:bg-[#e6e6e8] focus-within:bg-[#e6e6e8]">
+<img class="h-5 w-5 px-[15px]" src="./Images/magnifying-glass-svgrepo-com (1).svg"/>
+<input class="searchIcon border-none w-[inherit] text-[15px] bg-transparent" placeholder="جستجو" type="text"/>
+</div>
+</div>
+<div class="flex justify-center items-center w-[20%] h-[50px] ml-[70px] bg-white">
+<img alt="" class="w-[30px] h-[30px] ml-[15px] cursor-pointer transition-transform duration-200 hover:scale-110" src="./Images/notificationDigi.gif"/>
+<button class="login-btn flex justify-center items-center bg-white border border-[#a3a0a0d7] rounded-lg px-[10px] py-[5px] cursor-pointer ml-5 transition-colors duration-200 hover:bg-[#f0f0f1]">
+<img alt="" class="w-[30px] h-[30px] ml-[15px] cursor-pointer" src="./Images/registerSign.png"/>
+            ورود | ثبت نام
+          </button>
+<div class="relative"><img alt="" class="w-[30px] h-[30px] ml-[15px] cursor-pointer transition-transform duration-200 hover:scale-110" src="./Images/buyIcon.png"/><span class="hidden absolute top-[-6px] right-[-4px] bg-[#ef394e] text-white text-[10px] font-bold rounded-full min-w-[16px] h-4 leading-4 text-center px-[2px]" id="cart-count">0</span></div>
+</div>
+</header>
+</div>
+<!--Menu-->
+<nav class="w-full flex items-center justify-around pt-[120px] border-b border-[#ebe8e8d7] mx-auto">
+<ul class="flex gap-[15px] list-none text-[14px] px-5 py-[15px] text-[#555]">
+<li class="cursor-pointer transition-colors duration-200 hover:text-[#ef394e]">دسته بندی کالاها</li>
+<li class="cursor-pointer transition-colors duration-200 hover:text-[#ef394e]">شگفت انگیزها</li>
+<li class="cursor-pointer transition-colors duration-200 hover:text-[#ef394e]">سوپرمارکت</li>
+<li class="cursor-pointer transition-colors duration-200 hover:text-[#ef394e]">طلا و نقره دیجیتال</li>
+<li class="cursor-pointer transition-colors duration-200 hover:text-[#ef394e]">پرفروش ترین‌ها</li>
+<li class="cursor-pointer transition-colors duration-200 hover:text-[#ef394e]">سوالی دارید؟</li>
+<li class="cursor-pointer transition-colors duration-200 hover:text-[#ef394e]">در دیجی کالا بفروشید</li>
+</ul>
+<div class="w-[7%] h-[30px] flex justify-center items-center bg-[#f57f1712] rounded-[30px] cursor-pointer transition-colors duration-200 hover:bg-[#f57f1730]">
+<img alt="" class="w-5 h-5 mr-[3px]" loading="lazy" src="./Images/location-pin-svgrepo-com.svg"/>
+<span class="text-[#f57f17] text-[14px] p-[10px]"> انتخاب آدرس</span>
+</div>
+</nav>
+<!--Stories-->
+<section class="bg-white p-5 relative swiper stories-swiper">
+<div class="swiper-wrapper"><div class="text-center swiper-slide !w-auto">
+<div class="story-border">
+<img alt="اسپیکر" class="w-[60px] h-[60px] rounded-full border-[3px] border-solid border-[#2e1c1cd7] p-[3px] object-cover" loading="lazy" src="./Images/اسپیکر.jpg"/>
+<p class="block mt-2 text-[13px]">اسپیکر</p>
+</div>
+</div><div class="text-center swiper-slide !w-auto">
+<div class="story-border">
+<img alt="هدفون" class="w-[60px] h-[60px] rounded-full border-[3px] border-solid border-[#2e1c1cd7] p-[3px] object-cover" loading="lazy" src="./Images/هدفون.jpg"/>
+<p class="block mt-2 text-[13px]">هدفون</p>
+</div>
+</div><div class="text-center swiper-slide !w-auto">
+<div class="story-border">
+<img alt="سشوار" class="w-[60px] h-[60px] rounded-full border-[3px] border-solid border-[#2e1c1cd7] p-[3px] object-cover" loading="lazy" src="./Images/سشوار.jpg"/>
+<p class="block mt-2 text-[13px]">سشوار</p>
+</div>
+</div><div class="text-center swiper-slide !w-auto">
+<div class="story-border">
+<img alt="سایه بان" class="w-[60px] h-[60px] rounded-full border-[3px] border-solid border-[#2e1c1cd7] p-[3px] object-cover" loading="lazy" src="./Images/سایه بان.jpg"/>
+<p class="block mt-2 text-[13px]">سایه بان</p>
+</div>
+</div><div class="text-center swiper-slide !w-auto">
+<div class="story-border">
+<img alt="ماوس" class="w-[60px] h-[60px] rounded-full border-[3px] border-solid border-[#2e1c1cd7] p-[3px] object-cover" loading="lazy" src="./Images/ماوس.jpg"/>
+<p class="block mt-2 text-[13px]">ماوس</p>
+</div>
+</div><div class="text-center swiper-slide !w-auto">
+<div class="story-border">
+<img alt="اسپیکر" class="w-[60px] h-[60px] rounded-full border-[3px] border-solid border-[#2e1c1cd7] p-[3px] object-cover" loading="lazy" src="./Images/اسپیکر.jpg"/>
+<p class="block mt-2 text-[13px]">اسپیکر</p>
+</div>
+</div><div class="text-center swiper-slide !w-auto">
+<div class="story-border">
+<img alt="هدفون" class="w-[60px] h-[60px] rounded-full border-[3px] border-solid border-[#2e1c1cd7] p-[3px] object-cover" loading="lazy" src="./Images/هدفون.jpg"/>
+<p class="block mt-2 text-[13px]">هدفون</p>
+</div>
+</div><div class="text-center swiper-slide !w-auto">
+<div class="story-border">
+<img alt="سشوار" class="w-[60px] h-[60px] rounded-full border-[3px] border-solid border-[#2e1c1cd7] p-[3px] object-cover" loading="lazy" src="./Images/سشوار.jpg"/>
+<p class="block mt-2 text-[13px]">سشوار</p>
+</div>
+</div><div class="text-center swiper-slide !w-auto">
+<div class="story-border">
+<img alt="سایه بان" class="w-[60px] h-[60px] rounded-full border-[3px] border-solid border-[#2e1c1cd7] p-[3px] object-cover" loading="lazy" src="./Images/سایه بان.jpg"/>
+<p class="block mt-2 text-[13px]">سایه بان</p>
+</div>
+</div><div class="text-center swiper-slide !w-auto">
+<div class="story-border">
+<img alt="ماوس" class="w-[60px] h-[60px] rounded-full border-[3px] border-solid border-[#2e1c1cd7] p-[3px] object-cover" loading="lazy" src="./Images/ماوس.jpg"/>
+<p class="block mt-2 text-[13px]">ماوس</p>
+</div>
+</div><div class="text-center swiper-slide !w-auto">
+<div class="story-border">
+<img alt="اسپیکر" class="w-[60px] h-[60px] rounded-full border-[3px] border-solid border-[#2e1c1cd7] p-[3px] object-cover" loading="lazy" src="./Images/اسپیکر.jpg"/>
+<p class="block mt-2 text-[13px]">اسپیکر</p>
+</div>
+</div><div class="text-center swiper-slide !w-auto">
+<div class="story-border">
+<img alt="هدفون" class="w-[60px] h-[60px] rounded-full border-[3px] border-solid border-[#2e1c1cd7] p-[3px] object-cover" loading="lazy" src="./Images/هدفون.jpg"/>
+<p class="block mt-2 text-[13px]">هدفون</p>
+</div>
+</div><div class="text-center swiper-slide !w-auto">
+<div class="story-border">
+<img alt="سشوار" class="w-[60px] h-[60px] rounded-full border-[3px] border-solid border-[#2e1c1cd7] p-[3px] object-cover" loading="lazy" src="./Images/سشوار.jpg"/>
+<p class="block mt-2 text-[13px]">سشوار</p>
+</div>
+</div><div class="text-center swiper-slide !w-auto">
+<div class="story-border">
+<img alt="سایه بان" class="w-[60px] h-[60px] rounded-full border-[3px] border-solid border-[#2e1c1cd7] p-[3px] object-cover" loading="lazy" src="./Images/سایه بان.jpg"/>
+<p class="block mt-2 text-[13px]">سایه بان</p>
+</div>
+</div><div class="text-center swiper-slide !w-auto">
+<div class="story-border">
+<img alt="ماوس" class="w-[60px] h-[60px] rounded-full border-[3px] border-solid border-[#2e1c1cd7] p-[3px] object-cover" loading="lazy" src="./Images/ماوس.jpg"/>
+<p class="block mt-2 text-[13px]">ماوس</p>
+</div>
+</div><div class="text-center swiper-slide !w-auto">
+<div class="story-border">
+<img alt="اسپیکر" class="w-[60px] h-[60px] rounded-full border-[3px] border-solid border-[#2e1c1cd7] p-[3px] object-cover" loading="lazy" src="./Images/اسپیکر.jpg"/>
+<p class="block mt-2 text-[13px]">اسپیکر</p>
+</div>
+</div></div><div class="swiper-button-prev"></div><div class="swiper-button-next"></div></section>
+<!--swiper-slides-->
+<div class="w-full h-[350px] overflow-hidden">
+<div class="w-[400%] h-[inherit] flex animate-slide">
+<img alt="" class="w-1/4 shrink-0 h-full object-cover" src="./Images/slide1.PNG"/>
+<img alt="" class="w-1/4 shrink-0 h-full object-cover" src="./Images/bannernew.webp"/>
+<img alt="" class="w-1/4 shrink-0 h-full object-cover" src="./Images/bannerneww.webp"/>
+<img alt="" class="w-1/4 shrink-0 h-full object-cover" src="./Images/slide4.PNG"/>
+</div>
+<button class="next">&lt;</button>
+<button class="prev">&gt;</button>
+</div>
+<section class="w-3/4 h-[100px] flex justify-evenly items-center my-[15px] mx-auto">
+<div class="flex items-center flex-col cursor-pointer group">
+<img alt="" class="w-[50px] h-[50px] rounded-full p-[10px] object-contain transition duration-200 group-hover:bg-[#f0f0f1] group-hover:-translate-y-1 group-hover:scale-125" loading="lazy" src="./Images/کالکشن.webp"/>
+<span class="mt-2 text-[12px] text-[#3f4064] text-center transition-colors duration-200 group-hover:text-[#ef394e]">کالکشن</span>
+</div>
+<div class="flex items-center flex-col cursor-pointer group">
+<img alt="" class="w-[50px] h-[50px] rounded-full p-[10px] object-contain transition duration-200 group-hover:bg-[#f0f0f1] group-hover:-translate-y-1 group-hover:scale-125" loading="lazy" src="./Images/سرویس.webp"/>
+<span class="mt-2 text-[12px] text-[#3f4064] text-center transition-colors duration-200 group-hover:text-[#ef394e]"> دیجی کالا <br/>سرویس</span>
+</div>
+<div class="flex items-center flex-col cursor-pointer group">
+<img alt="" class="w-[50px] h-[50px] rounded-full p-[10px] object-contain transition duration-200 group-hover:bg-[#f0f0f1] group-hover:-translate-y-1 group-hover:scale-125" loading="lazy" src="./Images/استایل مو.webp"/>
+<span class="mt-2 text-[12px] text-[#3f4064] text-center transition-colors duration-200 group-hover:text-[#ef394e]">استایل مو </span>
+</div>
+<div class="flex items-center flex-col cursor-pointer group">
+<img alt="" class="w-[50px] h-[50px] rounded-full p-[10px] object-contain transition duration-200 group-hover:bg-[#f0f0f1] group-hover:-translate-y-1 group-hover:scale-125" loading="lazy" src="./Images/طلا ونقره.webp"/>
+<span class="mt-2 text-[12px] text-[#3f4064] text-center transition-colors duration-200 group-hover:text-[#ef394e]"> طلا و نقره </span>
+</div>
+<div class="flex items-center flex-col cursor-pointer group">
+<img alt="" class="w-[50px] h-[50px] rounded-full p-[10px] object-contain transition duration-200 group-hover:bg-[#f0f0f1] group-hover:-translate-y-1 group-hover:scale-125" loading="lazy" src="./Images/خواروبار.webp"/>
+<span class="mt-2 text-[12px] text-[#3f4064] text-center transition-colors duration-200 group-hover:text-[#ef394e]">خواروبار</span>
+</div>
+<div class="flex items-center flex-col cursor-pointer group">
+<img alt="" class="w-[50px] h-[50px] rounded-full p-[10px] object-contain transition duration-200 group-hover:bg-[#f0f0f1] group-hover:-translate-y-1 group-hover:scale-125" loading="lazy" src="./Images/شبکه های اجتماعی.webp"/>
+<span class="mt-2 text-[12px] text-[#3f4064] text-center transition-colors duration-200 group-hover:text-[#ef394e]">شبکه های اجتماعی</span>
+</div>
+<div class="flex items-center flex-col cursor-pointer group">
+<img alt="" class="w-[50px] h-[50px] rounded-full p-[10px] object-contain transition duration-200 group-hover:bg-[#f0f0f1] group-hover:-translate-y-1 group-hover:scale-125" loading="lazy" src="./Images/سوپرمارکت.webp"/>
+<span class="mt-2 text-[12px] text-[#3f4064] text-center transition-colors duration-200 group-hover:text-[#ef394e]">سوپرمارکت</span>
+</div>
+<div class="flex items-center flex-col cursor-pointer w-[55px] h-[55px] bg-[#f0f0f1] rounded-full font-bold group">
+        ...
+        <span class="mt-2 text-[12px] text-[#3f4064] text-center transition-colors duration-200 group-hover:text-[#ef394e]">بیشتر</span>
+</div>
+</section>
+<section class="w-[70%] h-[320px] bg-[#d42d4e] rounded-2xl flex p-[15px] items-stretch mx-auto">
+<div class="w-[15%] text-white flex flex-col justify-center items-center my-[15px] mx-auto">
+<img alt="" class="w-16 h-16" loading="lazy" src="./Images/offertop.svg"/>
+<h2 class="m-[10px] text-[1.5em] font-bold">شگفت انگیز</h2>
+<div class="timer" dir="ltr">
+<span class="bg-white text-black rounded-sm p-[3px] my-[10px] mx-[5px]" data-unit="h">03</span>
+          :
+          <span class="bg-white text-black rounded-sm p-[3px] my-[10px] mx-[5px]" data-unit="m">22</span>
+          :
+          <span class="bg-white text-black rounded-sm p-[3px] my-[10px] mx-[5px]" data-unit="s">19</span>
+</div>
+<button class="m-5 cursor-pointer bg-white text-black border-none rounded-lg py-2 px-[18px] text-[13px] font-bold">مشاهده همه &gt;</button>
+</div>
+<div class="w-[85%] swiper amazing-swiper min-w-0 !mx-0">
+<div class="swiper-wrapper"><div class="flex items-center flex-col bg-white p-[15px] swiper-slide !flex !h-auto">
+<img alt="" class="w-full" loading="lazy" src="./Images/اسپرسوساز.webp"/>
+<h4 class="text-[13px] m-auto text-center font-bold">اسپرسو ساز 1600 میلی لیتر فارموکس مدل FX-230</h4>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] py-[3px] px-2 text-[12px]"> 6% </span>
+<del class="text-[#808080] text-[12px]"> ۱۹,۰۰۰,۰۰۰ </del>
+</div>
+<span class="font-bold"> ۱۷,۸۶۰,۰۰۰ </span>
+</div><div class="flex items-center flex-col bg-white p-[15px] swiper-slide !flex !h-auto">
+<img alt="" class="w-full" loading="lazy" src="./Images/ظرفشویی.webp"/>
+<h4 class="text-[13px] m-auto text-center font-bold">ماشین ظرفشویی 14 نفره ایکس ویژن مدل S151 W/S</h4>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] py-[3px] px-2 text-[12px]"> 25% </span>
+<del class="text-[#808080] text-[12px]"> ۸۹,۴۵۰,۰۰۰ </del>
+</div>
+<span class="font-bold"> ۶۷,۰۰۰,۰۰۰ </span>
+</div><div class="flex items-center flex-col bg-white p-[15px] swiper-slide !flex !h-auto">
+<img alt="" class="w-full" loading="lazy" src="./Images/saat.webp"/>
+<h4 class="text-[13px] m-auto text-center font-bold">مچ بند هوشمند سامسونگ مدل Galaxy Fit3</h4>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] py-[3px] px-2 text-[12px]"> 13% </span>
+<del class="text-[#808080] text-[12px]"> ۷,۴۶۴,۹۰۰ </del>
+</div>
+<span class="font-bold"> ۶,۴۷۸,۱۰۰ </span>
+</div><div class="flex items-center flex-col bg-white p-[15px] swiper-slide !flex !h-auto">
+<img alt="" class="w-full" loading="lazy" src="./Images/yakhchal.webp"/>
+<h4 class="text-[13px] m-auto text-center font-bold">یخچال فریزر دوقلو 40 فوت دوو مدل SRI/SFI-20SS</h4>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] py-[3px] px-2 text-[12px]"> 19% </span>
+<del class="text-[#808080] text-[12px]"> ۲۸۲,۲۶۹,۲۰۰</del>
+</div>
+<span class="font-bold"> ۲۲۷,۷۲۷,۴۰۰ </span>
+</div><div class="flex items-center flex-col bg-white p-[15px] swiper-slide !flex !h-auto">
+<img alt="" class="w-full" loading="lazy" src="./Images/pro.webp"/>
+<h4 class="text-[13px] m-auto text-center font-bold">پودر پروتیین وی با طعم کوکی کاله پرو - 1800 گرم</h4>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] py-[3px] px-2 text-[12px]"> 28% </span>
+<del class="text-[#808080] text-[12px]"> ۹,۵۰۰,۰۰۰ </del>
+</div>
+<span class="font-bold">۶,۸۲۳,۹۱۰</span>
+</div><div class="flex items-center flex-col bg-white p-[15px] swiper-slide !flex !h-auto">
+<img alt="" class="w-full" loading="lazy" src="./Images/lastic.webp"/>
+<h4 class="text-[13px] m-auto text-center font-bold">لاستیک خودرو سواری رادیال بارز مدل P660</h4>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] py-[3px] px-2 text-[12px]">3% </span>
+<del class="text-[#808080] text-[12px]"> ۴,۱۰۰,۰۰۰ </del>
+</div>
+<span class="font-bold"> ۳,۹۸۹,۸۰۰ </span>
+</div><div class="flex items-center flex-col bg-white p-[15px] swiper-slide !flex !h-auto">
+<img alt="" class="w-full" loading="lazy" src="./Images/tel65.webp"/>
+<h4 class="text-[13px] m-auto text-center font-bold">تلویزیون 65 اینچ ال ای دی هوشمند سونی مدل KD-65X80L</h4>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] py-[3px] px-2 text-[12px]"> 17% </span>
+<del class="text-[#808080] text-[12px]"> ۲۱۷,۹۷۵,۲۰۰ </del>
+</div>
+<span class="font-bold"> ۱۸۰,۲۵۰,۰۰۰ </span>
+</div><div class="flex items-center flex-col bg-white p-[15px] swiper-slide !flex !h-auto">
+<img alt="" class="w-full" loading="lazy" src="./Images/telxvi.webp"/>
+<h4 class="text-[13px] m-auto text-center font-bold">تلویزیون 65 اینچ ال ای دی هوشمند ایکس ویژن مدل 65XCU705</h4>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] py-[3px] px-2 text-[12px]"> 21% </span>
+<del class="text-[#808080] text-[12px]"> ۱۲۸,۰۰۰,۰۰۰ </del>
+</div>
+<span class="font-bold"> ۹۹,۹۰۰,۰۰۰ </span>
+</div><div class="flex items-center flex-col bg-white p-[15px] swiper-slide !flex !h-auto">
+<img alt="" class="w-full" loading="lazy" src="./Images/ظرفشویی.webp"/>
+<h4 class="text-[13px] m-auto text-center font-bold">ماشین ظرفشویی 14 نفره ایکس ویژن مدل S151 W/S</h4>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] py-[3px] px-2 text-[12px]"> 25% </span>
+<del class="text-[#808080] text-[12px]"> ۸۹,۴۵۰,۰۰۰ </del>
+</div>
+<span class="font-bold"> ۶۷,۰۰۰,۰۰۰ </span>
+</div></div><div class="swiper-button-prev"></div><div class="swiper-button-next"></div></div>
+</section>
+<!-- banners -->
+<div class="w-[70%] my-5 mx-auto flex items-start gap-5">
+<img alt="" class="flex-1 min-w-0 h-auto rounded-lg cursor-pointer transition duration-300 hover:scale-105 hover:shadow-lg" loading="lazy" src="./Images/fc4dd037c4917c26a54d2bac408fbc34d072194e_1784470710.webp"/>
+<img alt="" class="flex-1 min-w-0 h-auto rounded-lg cursor-pointer transition duration-300 hover:scale-105 hover:shadow-lg" loading="lazy" src="./Images/de959c86264d4bb0d8546da86c831da861133234_1784116265.webp"/>
+<img alt="" class="flex-1 min-w-0 h-auto rounded-lg cursor-pointer transition duration-300 hover:scale-105 hover:shadow-lg" loading="lazy" src="./Images/a71354d123660d6f7afd3661c81f1c6592161d78_1784538037.webp"/>
+<img alt="" class="flex-1 min-w-0 h-auto rounded-lg cursor-pointer transition duration-300 hover:scale-105 hover:shadow-lg" loading="lazy" src="./Images/2ea84e58b05a3b4f2d452b00ea147e05e94d1ade_1784465245.webp"/>
+</div>
+<section class="w-[70%] h-[320px] rounded-2xl flex p-[15px] items-stretch mx-auto bg-[#8ac03f]">
+<div class="w-[15%] text-white flex flex-col justify-center items-center my-[15px] mx-auto">
+<img alt="" class="w-16 h-16" loading="lazy" src="./Images/offertop.svg"/>
+<h2 class="m-[10px] text-[1.5em] font-bold">شگفت انگیز</h2>
+<div class="timer" dir="ltr">
+<span class="bg-white text-black rounded-sm p-[3px] my-[10px] mx-[5px]" data-unit="h">03</span>:<span class="bg-white text-black rounded-sm p-[3px] my-[10px] mx-[5px]" data-unit="m">22</span>:<span class="bg-white text-black rounded-sm p-[3px] my-[10px] mx-[5px]" data-unit="s">19</span>
+</div>
+<button class="m-5 cursor-pointer bg-white text-black border-none rounded-lg py-2 px-[18px] text-[13px] font-bold">مشاهده همه &gt;</button>
+</div>
+<div class="w-[85%] swiper amazing-swiper min-w-0 !mx-0">
+<div class="swiper-wrapper"><div class="flex items-center flex-col bg-white p-[15px] swiper-slide !flex !h-auto">
+<img alt="" class="w-full" loading="lazy" src="./Images/asal.webp"/>
+<h4 class="text-[13px] m-auto text-center font-bold">عسل چهل گیاه ممتاز خوانسار - 3000 گرم</h4>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] py-[3px] px-2 text-[12px]"> 57% </span>
+<del class="text-[#808080] text-[12px]"> ۳,۹۵۰,۰۰۰</del>
+</div>
+<span class="font-bold"> ۱,۶۹۹,۰۰۰ </span>
+</div><div class="flex items-center flex-col bg-white p-[15px] swiper-slide !flex !h-auto">
+<img alt="" class="w-full" loading="lazy" src="./Images/ظرفشویی.webp"/>
+<h4 class="text-[13px] m-auto text-center font-bold">ماشین ظرفشویی 14 نفره ایکس ویژن مدل S151 W/S</h4>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] py-[3px] px-2 text-[12px]"> 25% </span>
+<del class="text-[#808080] text-[12px]"> ۸۹,۴۵۰,۰۰۰ </del>
+</div>
+<span class="font-bold"> ۶۷,۰۰۰,۰۰۰ </span>
+</div><div class="flex items-center flex-col bg-white p-[15px] swiper-slide !flex !h-auto">
+<img alt="" class="w-full" loading="lazy" src="./Images/saat.webp"/>
+<h4 class="text-[13px] m-auto text-center font-bold">مچ بند هوشمند سامسونگ مدل Galaxy Fit3</h4>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] py-[3px] px-2 text-[12px]"> 13% </span>
+<del class="text-[#808080] text-[12px]"> ۷,۴۶۴,۹۰۰ </del>
+</div>
+<span class="font-bold"> ۶,۴۷۸,۱۰۰ </span>
+</div><div class="flex items-center flex-col bg-white p-[15px] swiper-slide !flex !h-auto">
+<img alt="" class="w-full" loading="lazy" src="./Images/yakhchal.webp"/>
+<h4 class="text-[13px] m-auto text-center font-bold">یخچال فریزر دوقلو 40 فوت دوو مدل SRI/SFI-20SS</h4>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] py-[3px] px-2 text-[12px]"> 19% </span>
+<del class="text-[#808080] text-[12px]"> ۲۸۲,۲۶۹,۲۰۰</del>
+</div>
+<span class="font-bold"> ۲۲۷,۷۲۷,۴۰۰ </span>
+</div><div class="flex items-center flex-col bg-white p-[15px] swiper-slide !flex !h-auto">
+<img alt="" class="w-full" loading="lazy" src="./Images/pro.webp"/>
+<h4 class="text-[13px] m-auto text-center font-bold">پودر پروتیین وی با طعم کوکی کاله پرو - 1800 گرم</h4>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] py-[3px] px-2 text-[12px]"> 28% </span>
+<del class="text-[#808080] text-[12px]"> ۹,۵۰۰,۰۰۰ </del>
+</div>
+<span class="font-bold">۶,۸۲۳,۹۱۰</span>
+</div><div class="flex items-center flex-col bg-white p-[15px] swiper-slide !flex !h-auto">
+<img alt="" class="w-full" loading="lazy" src="./Images/lastic.webp"/>
+<h4 class="text-[13px] m-auto text-center font-bold">لاستیک خودرو سواری رادیال بارز مدل P660</h4>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] py-[3px] px-2 text-[12px]">3% </span>
+<del class="text-[#808080] text-[12px]"> ۴,۱۰۰,۰۰۰ </del>
+</div>
+<span class="font-bold"> ۳,۹۸۹,۸۰۰ </span>
+</div><div class="flex items-center flex-col bg-white p-[15px] swiper-slide !flex !h-auto">
+<img alt="" class="w-full" loading="lazy" src="./Images/tel65.webp"/>
+<h4 class="text-[13px] m-auto text-center font-bold">تلویزیون 65 اینچ ال ای دی هوشمند سونی مدل KD-65X80L</h4>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] py-[3px] px-2 text-[12px]"> 17% </span>
+<del class="text-[#808080] text-[12px]"> ۲۱۷,۹۷۵,۲۰۰ </del>
+</div>
+<span class="font-bold"> ۱۸۰,۲۵۰,۰۰۰ </span>
+</div><div class="flex items-center flex-col bg-white p-[15px] swiper-slide !flex !h-auto">
+<img alt="" class="w-full" loading="lazy" src="./Images/telxvi.webp"/>
+<h4 class="text-[13px] m-auto text-center font-bold">تلویزیون 65 اینچ ال ای دی هوشمند ایکس ویژن مدل 65XCU705</h4>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] py-[3px] px-2 text-[12px]"> 21% </span>
+<del class="text-[#808080] text-[12px]"> ۱۲۸,۰۰۰,۰۰۰ </del>
+</div>
+<span class="font-bold"> ۹۹,۹۰۰,۰۰۰ </span>
+</div><div class="flex items-center flex-col bg-white p-[15px] swiper-slide !flex !h-auto">
+<img alt="" class="w-full" loading="lazy" src="./Images/ظرفشویی.webp"/>
+<h4 class="text-[13px] m-auto text-center font-bold">ماشین ظرفشویی 14 نفره ایکس ویژن مدل S151 W/S</h4>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] py-[3px] px-2 text-[12px]"> 25% </span>
+<del class="text-[#808080] text-[12px]"> ۸۹,۴۵۰,۰۰۰ </del>
+</div>
+<span class="font-bold"> ۶۷,۰۰۰,۰۰۰ </span>
+</div></div><div class="swiper-button-prev"></div><div class="swiper-button-next"></div></div>
+</section>
+<div class="flex w-[70%] my-[15px] mx-auto">
+<h1 class="text-[21px] font-bold">دسته‌بندی‌ها</h1>
+</div>
+<section class="w-[70%] grid grid-cols-9 gap-5 my-[25px] mx-auto">
+<div class="flex flex-col gap-[5px] justify-center items-center my-[15px] mx-auto">
+<img alt="" class="w-[100px] h-[100px] object-contain rounded-full" loading="lazy" src="./Images/mobile.webp"/>
+<span class="text-[12px] cursor-pointer">موبایل</span>
+</div>
+<div class="flex flex-col gap-[5px] justify-center items-center my-[15px] mx-auto">
+<img alt="" class="w-[100px] h-[100px] object-contain rounded-full" loading="lazy" src="./Images/laptop.webp"/>
+<span class="text-[12px] cursor-pointer">لپ تاپ</span>
+</div>
+<div class="flex flex-col gap-[5px] justify-center items-center my-[15px] mx-auto">
+<img alt="" class="w-[100px] h-[100px] object-contain rounded-full" loading="lazy" src="./Images/digital.webp"/>
+<span class="text-[12px] cursor-pointer">کالای دیجیتال</span>
+</div>
+<div class="flex flex-col gap-[5px] justify-center items-center my-[15px] mx-auto">
+<img alt="" class="w-[100px] h-[100px] object-contain rounded-full" loading="lazy" src="./Images/khane.webp"/>
+<span class="text-[12px] cursor-pointer">خانه و آشپزخانه</span>
+</div>
+<div class="flex flex-col gap-[5px] justify-center items-center my-[15px] mx-auto">
+<img alt="" class="w-[100px] h-[100px] object-contain rounded-full" loading="lazy" src="./Images/barghi.webp"/>
+<span class="text-[12px] cursor-pointer">لوازم خانگی برقی</span>
+</div>
+<div class="flex flex-col gap-[5px] justify-center items-center my-[15px] mx-auto">
+<img alt="" class="w-[100px] h-[100px] object-contain rounded-full" loading="lazy" src="./Images/arayesh.webp"/>
+<span class="text-[12px] cursor-pointer">آرایشی بهداشتی</span>
+</div>
+<div class="flex flex-col gap-[5px] justify-center items-center my-[15px] mx-auto">
+<img alt="" class="w-[100px] h-[100px] object-contain rounded-full" loading="lazy" src="./Images/pushak.webp"/>
+<span class="text-[12px] cursor-pointer">مد و پوشاک</span>
+</div>
+<div class="flex flex-col gap-[5px] justify-center items-center my-[15px] mx-auto">
+<img alt="" class="w-[100px] h-[100px] object-contain rounded-full" loading="lazy" src="./Images/tala.webp"/>
+<span class="text-[12px] cursor-pointer">طلا و نقره</span>
+</div>
+<div class="flex flex-col gap-[5px] justify-center items-center my-[15px] mx-auto">
+<img alt="" class="w-[100px] h-[100px] object-contain rounded-full" loading="lazy" src="./Images/motor.webp"/>
+<span class="text-[12px] cursor-pointer">خودرو و موتورسیکلت</span>
+</div>
+<div class="flex flex-col gap-[5px] justify-center items-center my-[15px] mx-auto">
+<img alt="" class="w-[100px] h-[100px] object-contain rounded-full" loading="lazy" src="./Images/abzar.webp"/>
+<span class="text-[12px] cursor-pointer">ابزار آلات و تجهیزات</span>
+</div>
+<div class="flex flex-col gap-[5px] justify-center items-center my-[15px] mx-auto">
+<img alt="" class="w-[100px] h-[100px] object-contain rounded-full" loading="lazy" src="./Images/pezeshli.webp"/>
+<span class="text-[12px] cursor-pointer">تجهیزات پزشکی و سلامت </span>
+</div>
+<div class="flex flex-col gap-[5px] justify-center items-center my-[15px] mx-auto">
+<img alt="" class="w-[100px] h-[100px] object-contain rounded-full" loading="lazy" src="./Images/ketab.webp"/>
+<span class="text-[12px] cursor-pointer">کتاب، لوازم تحریر و هنر </span>
+</div>
+<div class="flex flex-col gap-[5px] justify-center items-center my-[15px] mx-auto">
+<img alt="" class="w-[100px] h-[100px] object-contain rounded-full" loading="lazy" src="./Images/varzesh.webp"/>
+<span class="text-[12px] cursor-pointer"> ورزش و سفر </span>
+</div>
+<div class="flex flex-col gap-[5px] justify-center items-center my-[15px] mx-auto">
+<img alt="" class="w-[100px] h-[100px] object-contain rounded-full" loading="lazy" src="./Images/gift.webp"/>
+<span class="text-[12px] cursor-pointer">کارت هدیه و گیفت کارت</span>
+</div>
+<div class="flex flex-col gap-[5px] justify-center items-center my-[15px] mx-auto">
+<img alt="" class="w-[100px] h-[100px] object-contain rounded-full" loading="lazy" src="./Images/kala.webp"/>
+<span class="text-[12px] cursor-pointer">کالای خوراکی و اساسی</span>
+</div>
+<div class="flex flex-col gap-[5px] justify-center items-center my-[15px] mx-auto">
+<img alt="" class="w-[100px] h-[100px] object-contain rounded-full" loading="lazy" src="./Images/toy.webp"/>
+<span class="text-[12px] cursor-pointer"> اسباب بازی، کودک و نوزاد </span>
+</div>
+<div class="flex flex-col gap-[5px] justify-center items-center my-[15px] mx-auto">
+<img alt="" class="w-[100px] h-[100px] object-contain rounded-full" loading="lazy" src="./Images/mahali.webp"/>
+<span class="text-[12px] cursor-pointer">محصولات بومی و محلی</span>
+</div>
+<div class="flex flex-col gap-[5px] justify-center items-center my-[15px] mx-auto">
+<img alt="" class="w-[100px] h-[100px] object-contain rounded-full" loading="lazy" src="./Images/petshop.webp"/>
+<span class="text-[12px] cursor-pointer">پت شاپ</span>
+</div>
+</section>
+<div class="w-[70%] my-[30px] mx-auto flex gap-5">
+<img alt="golrang" class="w-1/2 h-[250px] rounded-lg" loading="lazy" src="./Images/golrang.jpg"/>
+<img alt="midsel" class="w-1/2 h-[250px] rounded-lg" loading="lazy" src="./Images/midsel.jpg"/>
+</div>
+<section class="w-[70%] flex gap-[10px] border border-[#e0e0e0] my-5 mx-auto flex-col rounded-[15px]">
+<div class="flex flex-col w-full my-[10px] mx-auto">
+<h1 class="text-[21px] px-5 py-[5px] font-bold">محبوب‌ترین برندها</h1>
+</div>
+<div class="w-full swiper brands-swiper box-border px-5 py-[15px]">
+<div class="swiper-wrapper"><div class="flex gap-[5px] flex-col justify-center items-center border border-[#e0e0e0] rounded-[10px] swiper-slide !flex !w-[112px]">
+<img alt="" class="w-[90px] h-[90px]" loading="lazy" src="./Images/peril.webp"/>
+<span class="text-[12px] p-[5px]">پریل</span>
+</div><div class="flex gap-[5px] flex-col justify-center items-center border border-[#e0e0e0] rounded-[10px] swiper-slide !flex !w-[112px]">
+<img alt="" class="w-[90px] h-[90px]" loading="lazy" src="./Images/persil.webp"/>
+<span class="text-[12px] p-[5px]">پرسیل</span>
+</div><div class="flex gap-[5px] flex-col justify-center items-center border border-[#e0e0e0] rounded-[10px] swiper-slide !flex !w-[112px]">
+<img alt="" class="w-[90px] h-[90px]" loading="lazy" src="./Images/charm.webp"/>
+<span class="text-[12px] p-[5px]">چرم مشهد</span>
+</div><div class="flex gap-[5px] flex-col justify-center items-center border border-[#e0e0e0] rounded-[10px] swiper-slide !flex !w-[112px]">
+<img alt="" class="w-[90px] h-[90px]" loading="lazy" src="./Images/adata.webp"/>
+<span class="text-[12px] p-[5px]">ای دیتا</span>
+</div><div class="flex gap-[5px] flex-col justify-center items-center border border-[#e0e0e0] rounded-[10px] swiper-slide !flex !w-[112px]">
+<img alt="" class="w-[90px] h-[90px]" loading="lazy" src="./Images/modopod.webp"/>
+<span class="text-[12px] p-[5px]">مدوپد</span>
+</div><div class="flex gap-[5px] flex-col justify-center items-center border border-[#e0e0e0] rounded-[10px] swiper-slide !flex !w-[112px]">
+<img alt="" class="w-[90px] h-[90px]" loading="lazy" src="./Images/xvision.webp"/>
+<span class="text-[12px] p-[5px]">ایکس ویژن</span>
+</div><div class="flex gap-[5px] flex-col justify-center items-center border border-[#e0e0e0] rounded-[10px] swiper-slide !flex !w-[112px]">
+<img alt="" class="w-[90px] h-[90px]" loading="lazy" src="./Images/maya.webp"/>
+<span class="text-[12px] p-[5px]">مایا ماهک</span>
+</div><div class="flex gap-[5px] flex-col justify-center items-center border border-[#e0e0e0] rounded-[10px] swiper-slide !flex !w-[112px]">
+<img alt="" class="w-[90px] h-[90px]" loading="lazy" src="./Images/neterbit.webp"/>
+<span class="text-[12px] p-[5px]">نتربیت</span>
+</div><div class="flex gap-[5px] flex-col justify-center items-center border border-[#e0e0e0] rounded-[10px] swiper-slide !flex !w-[112px]">
+<img alt="" class="w-[90px] h-[90px]" loading="lazy" src="./Images/huawei.webp"/>
+<span class="text-[12px] p-[5px]">هوآوی</span>
+</div><div class="flex gap-[5px] flex-col justify-center items-center border border-[#e0e0e0] rounded-[10px] swiper-slide !flex !w-[112px]">
+<img alt="" class="w-[90px] h-[90px]" loading="lazy" src="./Images/vital.webp"/>
+<span class="text-[12px] p-[5px]">یوروویتال</span>
+</div><div class="flex gap-[5px] flex-col justify-center items-center border border-[#e0e0e0] rounded-[10px] swiper-slide !flex !w-[112px]">
+<img alt="" class="w-[90px] h-[90px]" loading="lazy" src="./Images/lafarrerr.webp"/>
+<span class="text-[12px] p-[5px]">لافارر</span>
+</div></div><div class="swiper-button-prev"></div><div class="swiper-button-next"></div></div>
+</section>
+<div class="w-[70%] my-[30px] mx-auto flex gap-5">
+<img class="w-1/2 h-[250px] rounded-lg" loading="lazy" src="./Images/active.jpg"/>
+<img alt="midsel" class="w-1/2 h-[250px] rounded-lg" loading="lazy" src="./Images/charge.jpg"/>
+</div>
+<section class="w-[70%] flex gap-[10px] border border-[#e0e0e0] my-5 mx-auto flex-col rounded-[15px]">
+<div class="flex flex-col w-full my-[10px] mx-auto">
+<h1 class="text-[21px] px-5 py-[5px] font-bold">کیف و کاور گوشی</h1>
+<span class="text-[13px] px-5 py-[5px]">بر اساس سلیقه شما</span>
+</div>
+<div class="w-full flex gap-[10px] justify-evenly items-center mx-auto">
+<div class="flex gap-[3px] flex-col justify-evenly items-center my-[15px] border border-[#e0e0e0] rounded-[10px]">
+<img alt="" class="w-[164px] h-[164px]" loading="lazy" src="./Images/soulgn.webp"/>
+<span class="text-[12px] p-[5px]">کاور قاب کام مدل NGSHI </span>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] p-[5px] text-[12px]"> 57% </span>
+<del class="text-[#808080] text-[12px]"> ۳,۹۵۰,۰۰۰</del>
+</div>
+<span class="font-bold text-[12px] p-[5px]"> ۱,۶۹۹,۰۰۰ </span>
+</div>
+<div class="flex gap-[3px] flex-col justify-evenly items-center my-[15px] border border-[#e0e0e0] rounded-[10px]">
+<img alt="" class="w-[164px] h-[164px]" loading="lazy" src="./Images/eggshell.webp"/>
+<span class="text-[12px] p-[5px]">کاور مدل SILICONE CASE </span>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] p-[5px] text-[12px]"> 57% </span>
+<del class="text-[#808080] text-[12px]"> ۳,۹۵۰,۰۰۰</del>
+</div>
+<span class="font-bold text-[12px] p-[5px]"> ۱,۶۹۹,۰۰۰ </span>
+</div>
+<div class="flex gap-[3px] flex-col justify-evenly items-center my-[15px] border border-[#e0e0e0] rounded-[10px]">
+<img alt="" class="w-[164px] h-[164px]" loading="lazy" src="./Images/ngshi.webp"/>
+<span class="text-[12px] p-[5px]">کاور نیلکین مدل CamShield Pro </span>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] p-[5px] text-[12px]"> 57% </span>
+<del class="text-[#808080] text-[12px]"> ۳,۹۵۰,۰۰۰</del>
+</div>
+<span class="font-bold text-[12px] p-[5px]"> ۱,۶۹۹,۰۰۰ </span>
+</div>
+<div class="flex gap-[3px] flex-col justify-evenly items-center my-[15px] border border-[#e0e0e0] rounded-[10px]">
+<img alt="" class="w-[164px] h-[164px]" loading="lazy" src="./Images/cam.webp"/>
+<span class="text-[12px] p-[5px]"> کاور نیلکین مدل CamShield Pro </span>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] p-[5px] text-[12px]"> 57% </span>
+<del class="text-[#808080] text-[12px]"> ۳,۹۵۰,۰۰۰</del>
+</div>
+<span class="font-bold text-[12px] p-[5px]"> ۱,۶۹۹,۰۰۰ </span>
+</div>
+<div class="flex gap-[3px] flex-col justify-evenly items-center my-[15px] border border-[#e0e0e0] rounded-[10px]">
+<img alt="" class="w-[164px] h-[164px]" loading="lazy" src="./Images/prdsign.webp"/>
+<span class="text-[12px] p-[5px]">کاور قاب شهر مدل PRDSIGN </span>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] p-[5px] text-[12px]"> 57% </span>
+<del class="text-[#808080] text-[12px]"> ۳,۹۵۰,۰۰۰</del>
+</div>
+<span class="font-bold text-[12px] p-[5px]"> ۱,۶۹۹,۰۰۰ </span>
+</div>
+<div class="flex gap-[3px] flex-col justify-evenly items-center my-[15px] border border-[#e0e0e0] rounded-[10px]">
+<img alt="" class="w-[164px] h-[164px]" loading="lazy" src="./Images/lawa.webp"/>
+<span class="text-[12px] p-[5px]"> کاور سامورایی مدل Lawa </span>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] p-[5px] text-[12px]"> 57% </span>
+<del class="text-[#808080] text-[12px]"> ۳,۹۵۰,۰۰۰</del>
+</div>
+<span class="font-bold text-[12px] p-[5px]"> ۱,۶۹۹,۰۰۰ </span>
+</div>
+<div class="flex gap-[3px] flex-col justify-evenly items-center my-[15px] border border-[#e0e0e0] rounded-[10px]">
+<img alt="" class="w-[164px] h-[164px]" loading="lazy" src="./Images/super.webp"/>
+<span class="text-[12px] p-[5px]">کاور نیلکین مدل Super Frosted Shield </span>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] p-[5px] text-[12px]"> 57% </span>
+<del class="text-[#808080] text-[12px]"> ۳,۹۵۰,۰۰۰</del>
+</div>
+<span class="font-bold text-[12px] p-[5px]"> ۱,۶۹۹,۰۰۰ </span>
+</div>
+</div>
+</section>
+<section class="w-[70%] flex gap-[10px] border border-[#e0e0e0] my-5 mx-auto flex-col rounded-[15px]">
+<div class="flex flex-col w-full my-[10px] mx-auto">
+<h1 class="text-[21px] px-5 py-[5px] font-bold">هدفون، هدست و هندزفری</h1>
+<span class="text-[13px] px-5 py-[5px]">بر اساس سلیقه شما</span>
+</div>
+<div class="w-full flex gap-[10px] justify-evenly items-center mx-auto">
+<div class="flex gap-[3px] flex-col justify-evenly items-center my-[15px] border border-[#e0e0e0] rounded-[10px]">
+<img alt="" class="w-[164px] h-[164px]" loading="lazy" src="./Images/a3949.webp"/>
+<span class="text-[12px] p-[5px]">کاور قاب کام مدل NGSHI </span>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] p-[5px] text-[12px]"> 57% </span>
+<del class="text-[#808080] text-[12px]"> ۳,۹۵۰,۰۰۰</del>
+</div>
+<span class="font-bold text-[12px] p-[5px]"> ۱,۶۹۹,۰۰۰ </span>
+</div>
+<div class="flex gap-[3px] flex-col justify-evenly items-center my-[15px] border border-[#e0e0e0] rounded-[10px]">
+<img alt="" class="w-[164px] h-[164px]" loading="lazy" src="./Images/liberty.webp"/>
+<span class="text-[12px] p-[5px]">کاور مدل SILICONE CASE </span>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] p-[5px] text-[12px]"> 57% </span>
+<del class="text-[#808080] text-[12px]"> ۳,۹۵۰,۰۰۰</del>
+</div>
+<span class="font-bold text-[12px] p-[5px]"> ۱,۶۹۹,۰۰۰ </span>
+</div>
+<div class="flex gap-[3px] flex-col justify-evenly items-center my-[15px] border border-[#e0e0e0] rounded-[10px]">
+<img alt="" class="w-[164px] h-[164px]" loading="lazy" src="./Images/samhead.webp"/>
+<span class="text-[12px] p-[5px]">کاور نیلکین مدل CamShield Pro </span>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] p-[5px] text-[12px]"> 57% </span>
+<del class="text-[#808080] text-[12px]"> ۳,۹۵۰,۰۰۰</del>
+</div>
+<span class="font-bold text-[12px] p-[5px]"> ۱,۶۹۹,۰۰۰ </span>
+</div>
+<div class="flex gap-[3px] flex-col justify-evenly items-center my-[15px] border border-[#e0e0e0] rounded-[10px]">
+<img alt="" class="w-[164px] h-[164px]" loading="lazy" src="./Images/pro3.webp"/>
+<span class="text-[12px] p-[5px]"> کاور نیلکین مدل CamShield Pro </span>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] p-[5px] text-[12px]"> 57% </span>
+<del class="text-[#808080] text-[12px]"> ۳,۹۵۰,۰۰۰</del>
+</div>
+<span class="font-bold text-[12px] p-[5px]"> ۱,۶۹۹,۰۰۰ </span>
+</div>
+<div class="flex gap-[3px] flex-col justify-evenly items-center my-[15px] border border-[#e0e0e0] rounded-[10px]">
+<img alt="" class="w-[164px] h-[164px]" loading="lazy" src="./Images/galaxy.webp"/>
+<span class="text-[12px] p-[5px]">کاور قاب شهر مدل PRDSIGN </span>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] p-[5px] text-[12px]"> 57% </span>
+<del class="text-[#808080] text-[12px]"> ۳,۹۵۰,۰۰۰</del>
+</div>
+<span class="font-bold text-[12px] p-[5px]"> ۱,۶۹۹,۰۰۰ </span>
+</div>
+<div class="flex gap-[3px] flex-col justify-evenly items-center my-[15px] border border-[#e0e0e0] rounded-[10px]">
+<img alt="" class="w-[164px] h-[164px]" loading="lazy" src="./Images/cmf2a.webp"/>
+<span class="text-[12px] p-[5px]"> کاور سامورایی مدل Lawa </span>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] p-[5px] text-[12px]"> 57% </span>
+<del class="text-[#808080] text-[12px]"> ۳,۹۵۰,۰۰۰</del>
+</div>
+<span class="font-bold text-[12px] p-[5px]"> ۱,۶۹۹,۰۰۰ </span>
+</div>
+<div class="flex gap-[3px] flex-col justify-evenly items-center my-[15px] border border-[#e0e0e0] rounded-[10px]">
+<img alt="" class="w-[164px] h-[164px]" loading="lazy" src="./Images/apolo.webp"/>
+<span class="text-[12px] p-[5px]">کاور نیلکین مدل Super Frosted Shield </span>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] p-[5px] text-[12px]"> 57% </span>
+<del class="text-[#808080] text-[12px]"> ۳,۹۵۰,۰۰۰</del>
+</div>
+<span class="font-bold text-[12px] p-[5px]"> ۱,۶۹۹,۰۰۰ </span>
+</div>
+</div>
+</section>
+<section class="w-[70%] flex gap-[10px] border border-[#e0e0e0] my-5 mx-auto flex-col rounded-[15px]">
+<div class="flex flex-col w-full my-[10px] mx-auto">
+<h1 class="text-[21px] px-5 py-[5px] font-bold"> کرم آبرسان و مرطوب کننده</h1>
+<span class="text-[13px] px-5 py-[5px]">بر اساس سلیقه شما</span>
+</div>
+<div class="w-full flex gap-[10px] justify-evenly items-center mx-auto">
+<div class="flex gap-[3px] flex-col justify-evenly items-center my-[15px] border border-[#e0e0e0] rounded-[10px]">
+<img alt="" class="w-[164px] h-[164px]" loading="lazy" src="./Images/neoderm.webp"/>
+<span class="text-[12px] p-[5px]">کاور قاب کام مدل NGSHI </span>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] p-[5px] text-[12px]"> 57% </span>
+<del class="text-[#808080] text-[12px]"> ۳,۹۵۰,۰۰۰</del>
+</div>
+<span class="font-bold text-[12px] p-[5px]"> ۱,۶۹۹,۰۰۰ </span>
+</div>
+<div class="flex gap-[3px] flex-col justify-evenly items-center my-[15px] border border-[#e0e0e0] rounded-[10px]">
+<img alt="" class="w-[164px] h-[164px]" loading="lazy" src="./Images/shirgav.webp"/>
+<span class="text-[12px] p-[5px]">کاور مدل SILICONE CASE </span>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] p-[5px] text-[12px]"> 57% </span>
+<del class="text-[#808080] text-[12px]"> ۳,۹۵۰,۰۰۰</del>
+</div>
+<span class="font-bold text-[12px] p-[5px]"> ۱,۶۹۹,۰۰۰ </span>
+</div>
+<div class="flex gap-[3px] flex-col justify-evenly items-center my-[15px] border border-[#e0e0e0] rounded-[10px]">
+<img alt="" class="w-[164px] h-[164px]" loading="lazy" src="./Images/kelamin.webp"/>
+<span class="text-[12px] p-[5px]">کاور نیلکین مدل CamShield Pro </span>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] p-[5px] text-[12px]"> 57% </span>
+<del class="text-[#808080] text-[12px]"> ۳,۹۵۰,۰۰۰</del>
+</div>
+<span class="font-bold text-[12px] p-[5px]"> ۱,۶۹۹,۰۰۰ </span>
+</div>
+<div class="flex gap-[3px] flex-col justify-evenly items-center my-[15px] border border-[#e0e0e0] rounded-[10px]">
+<img alt="" class="w-[164px] h-[164px]" loading="lazy" src="./Images/simple.webp"/>
+<span class="text-[12px] p-[5px]"> کاور نیلکین مدل CamShield Pro </span>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] p-[5px] text-[12px]"> 57% </span>
+<del class="text-[#808080] text-[12px]"> ۳,۹۵۰,۰۰۰</del>
+</div>
+<span class="font-bold text-[12px] p-[5px]"> ۱,۶۹۹,۰۰۰ </span>
+</div>
+<div class="flex gap-[3px] flex-col justify-evenly items-center my-[15px] border border-[#e0e0e0] rounded-[10px]">
+<img alt="" class="w-[164px] h-[164px]" loading="lazy" src="./Images/dermalift.webp"/>
+<span class="text-[12px] p-[5px]">کاور قاب شهر مدل PRDSIGN </span>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] p-[5px] text-[12px]"> 57% </span>
+<del class="text-[#808080] text-[12px]"> ۳,۹۵۰,۰۰۰</del>
+</div>
+<span class="font-bold text-[12px] p-[5px]"> ۱,۶۹۹,۰۰۰ </span>
+</div>
+<div class="flex gap-[3px] flex-col justify-evenly items-center my-[15px] border border-[#e0e0e0] rounded-[10px]">
+<img alt="" class="w-[164px] h-[164px]" loading="lazy" src="./Images/racuten.webp"/>
+<span class="text-[12px] p-[5px]"> کاور سامورایی مدل Lawa </span>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] p-[5px] text-[12px]"> 57% </span>
+<del class="text-[#808080] text-[12px]"> ۳,۹۵۰,۰۰۰</del>
+</div>
+<span class="font-bold text-[12px] p-[5px]"> ۱,۶۹۹,۰۰۰ </span>
+</div>
+<div class="flex gap-[3px] flex-col justify-evenly items-center my-[15px] border border-[#e0e0e0] rounded-[10px]">
+<img alt="" class="w-[164px] h-[164px]" loading="lazy" src="./Images/lafareree.webp"/>
+<span class="text-[12px] p-[5px]">کاور نیلکین مدل Super Frosted Shield </span>
+<div class="flex gap-[3px] justify-between items-center">
+<span class="bg-[#f00] text-white rounded-[20px] p-[5px] text-[12px]"> 57% </span>
+<del class="text-[#808080] text-[12px]"> ۳,۹۵۰,۰۰۰</del>
+</div>
+<span class="font-bold text-[12px] p-[5px]"> ۱,۶۹۹,۰۰۰ </span>
+</div>
+</div>
+</section>
+<!--footer-->
+<footer class="w-[90%] my-[15px] mx-auto">
+<div class="flex justify-between items-center">
+<div>
+<img alt="" class="w-full h-[30px] my-[25px] mx-[10px]" loading="lazy" src="./Images/bannerDigi.svg"/>
+</div>
+<button class="max-w-[1200px] bg-white border border-[#e6e6e6] rounded-lg py-2 px-4 text-[13px] text-[#a1a3a8] cursor-pointer" id="scroll-top">
+          بازگشت به بالا
+          <span class="scroll-top-button__arrow">˄</span>
+</button>
+</div>
+<div class="w-full mx-auto pt-0 px-4 pb-10">
+<div class="flex justify-start gap-[15px] text-[13px] text-[#3f4064] mb-8 flex-wrap max-[520px]:justify-center max-[520px]:text-center">
+<span class="footer-support-info__item">تلفن پشتیبانی ۶۱۹۳۰۰۰۰ - ۰۲۱</span>
+<span class="text-[#a1a3a8]">|</span>
+<span class="footer-support-info__item"> ۰۲۱-۹۱۰۰۰۱۰۰</span>
+<span class="text-[#a1a3a8]">|</span>
+<span class="footer-support-info__item">۷ روز هفته، ۲۴ ساعته پاسخگوی شما هستیم</span>
+</div>
+<ul class="w-[90%] cursor-pointer my-[15px] mx-auto grid grid-cols-5 gap-[50px] max-[900px]:grid-cols-3 max-[520px]:grid-cols-2">
+<li class="flex flex-col items-center justify-center group">
+<img alt="" class="w-[55px] h-[55px] transition-transform duration-200 group-hover:scale-125" loading="lazy" src="./Images/تحویل اکسپرس.svg"/>
+<span class="text-[12px] text-[#3f4064]">اﻣﮑﺎن ﺗﺤﻮﯾﻞ اﮐﺴﭙﺮس</span>
+</li>
+<li class="flex flex-col items-center justify-center group">
+<img alt="" class="w-[55px] h-[55px] transition-transform duration-200 group-hover:scale-125" loading="lazy" src="./Images/پرداخت درب محل.svg"/>
+<span class="text-[12px] text-[#3f4064]">امکان پرداخت در محل</span>
+</li>
+<li class="flex flex-col items-center justify-center group">
+<img alt="" class="w-[55px] h-[55px] transition-transform duration-200 group-hover:scale-125" loading="lazy" src="./Images/support.svg"/>
+<span class="text-[12px] text-[#3f4064]"> ۷ روز ﻫﻔﺘﻪ، ۲۴ ﺳﺎﻋﺘﻪ</span>
+</li>
+<li class="flex flex-col items-center justify-center group">
+<img alt="" class="w-[55px] h-[55px] transition-transform duration-200 group-hover:scale-125" loading="lazy" src="./Images/days-return.svg"/>
+<span class="text-[12px] text-[#3f4064]">هفت روز ضمانت بازگشت کالا</span>
+</li>
+<li class="flex flex-col items-center justify-center group">
+<img alt="" class="w-[55px] h-[55px] transition-transform duration-200 group-hover:scale-125" loading="lazy" src="./Images/original-products.svg"/>
+<span class="text-[12px] text-[#3f4064]">ضمانت اصل بودن کالا</span>
+</li>
+</ul>
+<div class="w-[90%] grid grid-cols-[1.3fr_1fr_1fr_1fr] gap-6 pt-8 max-[900px]:grid-cols-[1fr_1fr] max-[520px]:grid-cols-1">
+<div class="footer-column">
+<h3 class="text-[16px] font-bold text-[#202021] mb-4">با دیجی‌کالا</h3>
+<ul class="list-none m-0 p-0 flex flex-col gap-[14px] cursor-pointer text-[#6b6b6b] no-underline text-[13px]">
+<li>اتاق خبر دیجی‌کالا</li>
+<li>فروش در دیجی‌کالا</li>
+<li>فرصت‌های شغلی</li>
+<li>گزارش تخلف در دیجی‌کالا</li>
+<li>تماس با دیجی‌کالا</li>
+<li>درباره دیجی‌کالا</li>
+</ul>
+</div>
+<div class="footer-column">
+<h3 class="text-[16px] font-bold text-[#202021] mb-4">خدمات مشتریان</h3>
+<ul class="list-none m-0 p-0 flex flex-col gap-[14px] cursor-pointer text-[#6b6b6b] no-underline text-[13px]">
+<li>پاسخ به پرسش‌های متداول</li>
+<li>رویه‌های بازگرداندن کالا</li>
+<li>شرایط استفاده</li>
+<li>حریم خصوصی</li>
+<li>گزارش باگ</li>
+</ul>
+</div>
+<div class="footer-column">
+<h3 class="text-[16px] font-bold text-[#202021] mb-4">راهنمای خرید از دیجی‌کالا</h3>
+<ul class="list-none m-0 p-0 flex flex-col gap-[14px] cursor-pointer text-[#6b6b6b] no-underline text-[13px]">
+<li>نحوه ثبت سفارش</li>
+<li>رویه ارسال سفارش</li>
+<li>شیوه‌های پرداخت</li>
+</ul>
+</div>
+<div class="footer-column footer-column--social">
+<h3 class="text-[16px] font-bold text-[#202021] mb-4">با ما همراه باشید!</h3>
+<div class="flex gap-10 my-[30px] mx-7 p-0">
+<a href="">
+<img alt="instagram" class="h-[40px] w-[30px]" loading="lazy" src="./Images/instagram-167-svgrepo-com (1).svg"/>
+</a>
+<a href="">
+<img alt="twitter" class="h-[40px] w-[30px]" loading="lazy" src="./Images/twitter-3-svgrepo-com (1).svg"/>
+</a>
+<a href="">
+<img alt="linkedin" class="h-[40px] w-[30px]" loading="lazy" src="./Images/linkedin-svgrepo-com (1).svg"/>
+</a>
+<a href="">
+<img alt="aparat" class="h-[40px] w-[30px]" loading="lazy" src="./Images/aparat-svgrepo-com (1).svg"/>
+</a>
+<a href="">
+<img alt="bale" class="h-[40px] w-[30px]" loading="lazy" src="./Images/bale-svgrepo-com.svg"/>
+</a>
+</div>
+<h3 class="text-[15px] text-[#202021] my-5 mx-0 font-bold">
+              با ثبت ایمیل، از جدید‌ترین تخفیف‌ها با‌خبر شوید
+            </h3>
+<div class="w-[330px] h-[50px] flex overflow-hidden gap-[15px]">
+<input class="flex-1 border-none w-[50px] py-[10px] px-3 text-[15px] text-right ml-[15px] bg-[#f0f0f1] rounded-lg" id="newsletter-email" placeholder="ایمیل شما" type="email"/>
+<button class="bg-[#dddddf] text-white border-none py-0 px-5 text-[15px] font-bold cursor-pointer rounded-lg" id="newsletter-btn" type="submit">ثبت</button>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-[#3c4b6d] flex items-center justify-between flex-wrap gap-3 py-0 px-6 rounded-2xl">
+<div class="flex justify-center items-center gap-[15px]">
+<img alt="" class="h-[50px]" loading="lazy" src="./Images/footerlogo2.webp"/>
+<p class="text-white text-[20px]">دانلود اپلیکیشن دیجی‌کالا</p>
+</div>
+<div class="flex justify-end gap-5 m-0 p-0 items-center">
+<a href=""><img alt="" class="rounded-[3px] p-2 no-underline" loading="lazy" src="./Images/digikala.com-12.svg"/></a>
+<a href=""><img alt="" class="rounded-[3px] p-2" loading="lazy" src="./Images/myket.svg"/></a>
+<a href=""><img alt="" class="rounded-[3px] p-2" loading="lazy" src="./Images/digikala.com-13.svg"/></a>
+<a href=""><img alt="" class="rounded-[3px] p-2 bg-white" loading="lazy" src="./Images/More.svg"/></a>
+</div>
+</div>
+<!--certificates-->
+<section class="w-[90%] flex justify-between flex-wrap my-5 mx-auto flex-row-reverse gap-[50px] items-start border-y border-[#e0e0e0] p-[30px] max-[500px]:flex-col">
+<div class="flex gap-4 shrink-0">
+<img alt="" class="w-[100px] h-[100px] p-2 object-contain border border-[#e5e5e5] rounded-lg" loading="lazy" src="./Images/1.webp"/>
+<img alt="" class="w-[100px] h-[100px] p-2 object-contain border border-[#e5e5e5] rounded-lg" loading="lazy" src="./Images/2.webp"/>
+<img alt="" class="w-[100px] h-[100px] p-2 object-contain border border-[#e5e5e5] rounded-lg" loading="lazy" src="./Images/3.webp"/>
+<img alt="" class="w-[100px] h-[100px] p-2 object-contain border border-[#e5e5e5] rounded-lg" loading="lazy" src="./Images/4"/>
+</div>
+<div class="flex-1 min-w-[280px] text-right">
+<h2 class="text-[20px] font-bold mb-3 text-[#62666d]">دیجی کالا؛ بزرگ‌ترین فروشگاه اینترنتی ایران</h2>
+<p class="text-[12px] leading-[1.9] text-[#81858b]">
+            دیجی کالا سال‌هاست که به انتخاب اول بسیاری از خریداران اینترنتی
+            تبدیل شده است. دیجی کالا به عنوان بزرگ‌ترین و معتبرترین فروشگاه
+            آنلاین ایران، شناخته‌شده‌ترین فروشگاه نیز محسوب می‌شود. این فروشگاه
+            آنلاین نه‌تنها گسترده‌ترین تنوع کالا را در دسته‌بندی‌های مختلف ارائه
+            می‌دهد، بلکه با خدمات بی‌نظیر، ارسال سریع، ضمانت اصل بودن کالا و
+            پشتیبانی حرفه‌ای، استاندارد جدیدی در خرید اینترنتی ایران تعریف کرده
+            است.این فروشگاه با سال‌ها تجربه و اعتماد مشتریان، کامل‌ترین و بهترین
+            گزینه برای خرید آنلاین در ایران محسوب می‌شود. این روزها بازار دیجی
+            کالا حتی فرصت خرید آسان از فروشگاه های اینستاگرامی را در اختیار شما
+            قرار داده است.
+          </p>
+<a class="text-[#1672dd] inline-flex items-center text-[13px] no-underline font-bold hover:underline" href="#">مشاهده بیشتر &gt;</a>
+</div>
+</section>
+</footer>
+<p class="text-[11px] text-[#777] text-center leading-[1.8] py-[30px]">
+      برای استفاده از مطالب دیجی‌کالا، داشتن «هدف غیرتجاری» و ذکر «منبع» کافیست.
+      تمام حقوق این وب‌سایت نیز برای شرکت نوآوران فن‌آوران (فروشگاه آنلاین
+      دیجی‌کالا) است.
+    </p>
+<div class="fixed bottom-[25px] left-[25px] z-10 cursor-pointer">
+<img alt="" class="w-[45px] h-[45px]" loading="lazy" src="./Images/headphone-news-svgrepo-com.svg"/>
+</div>
+<div class="w-full flex flex-col gap-px bg-[#e5e5e5]">
+<div class="grid grid-cols-9 max-[900px]:grid-cols-4 max-[500px]:grid-cols-2">
+<img alt="" class="box-border w-full h-[82px] py-[30px] px-5 object-contain border border-[#e0e0e0]" loading="lazy" src="./Images/digikala.com-15.svg"/>
+<img alt="" class="box-border w-full h-[82px] py-[30px] px-5 object-contain border border-[#e0e0e0]" loading="lazy" src="./Images/digikala.com-16.svg"/>
+<img alt="" class="box-border w-full h-[82px] py-[30px] px-5 object-contain border border-[#e0e0e0]" loading="lazy" src="./Images/digikala.com-17.svg"/>
+<img alt="" class="box-border w-full h-[82px] py-[30px] px-5 object-contain border border-[#e0e0e0]" loading="lazy" src="./Images/digikala.com-18.svg"/>
+<img alt="" class="box-border w-full h-[82px] py-[30px] px-5 object-contain border border-[#e0e0e0]" loading="lazy" src="./Images/digikala.com-19.svg"/>
+<img alt="" class="box-border w-full h-[82px] py-[30px] px-5 object-contain border border-[#e0e0e0]" loading="lazy" src="./Images/digikala.com-20.svg"/>
+<img alt="" class="box-border w-full h-[82px] py-[30px] px-5 object-contain border border-[#e0e0e0]" loading="lazy" src="./Images/digikala.com-21.svg"/>
+<img alt="" class="box-border w-full h-[82px] py-[30px] px-5 object-contain border border-[#e0e0e0]" loading="lazy" src="./Images/digikala.com-22.svg"/>
+<img alt="" class="box-border w-full h-[82px] py-[30px] px-5 object-contain border border-[#e0e0e0]" loading="lazy" src="./Images/digikala.com-23.svg"/>
+<img alt="" class="box-border w-full h-[82px] py-[30px] px-5 object-contain border border-[#e0e0e0]" loading="lazy" src="./Images/digikala.com-24.svg"/>
+<img alt="" class="box-border w-full h-[82px] py-[30px] px-5 object-contain border border-[#e0e0e0]" loading="lazy" src="./Images/digikala.com-25.svg"/>
+<img alt="" class="box-border w-full h-[82px] py-[30px] px-5 object-contain border border-[#e0e0e0]" loading="lazy" src="./Images/digikala.com-26.svg"/>
+<img alt="" class="box-border w-full h-[82px] py-[30px] px-5 object-contain border border-[#e0e0e0]" loading="lazy" src="./Images/digikala.com-27.svg"/>
+<img alt="" class="box-border w-full h-[82px] py-[30px] px-5 object-contain border border-[#e0e0e0]" loading="lazy" src="./Images/digikala.com-28.svg"/>
+<img alt="" class="box-border w-full h-[82px] py-[30px] px-5 object-contain border border-[#e0e0e0]" loading="lazy" src="./Images/digikala.com-29.svg"/>
+<img alt="" class="box-border w-full h-[82px] py-[30px] px-5 object-contain border border-[#e0e0e0]" loading="lazy" src="./Images/digikala.com-30.svg"/>
+<img alt="" class="box-border w-full h-[82px] py-[30px] px-5 object-contain border border-[#e0e0e0]" loading="lazy" src="./Images/digikala.com-31.svg"/>
+<img alt="" class="box-border w-full h-[82px] py-[30px] px-5 object-contain border border-[#e0e0e0]" loading="lazy" src="./Images/digikala.com-32.svg"/>
+</div>
+</div>
+<script>
+  // helper: the arrows that live inside each swiper
+  const navOf = (el) => ({
+    nextEl: el.querySelector('.swiper-button-next'),
+    prevEl: el.querySelector('.swiper-button-prev'),
+  });
+
+  // 1) stories bar
+  document.querySelectorAll('.stories-swiper').forEach((el) => {
+    new Swiper(el, {
+      slidesPerView: 'auto',
+      spaceBetween: 25,
+      freeMode: true,
+      centerInsufficientSlides: true,
+      navigation: navOf(el),
+    });
+  });
+
+  // 2) amazing offers (two sections)
+  document.querySelectorAll('.amazing-swiper').forEach((el) => {
+    new Swiper(el, {
+      slidesPerView: 2,
+      spaceBetween: 2,
+      navigation: navOf(el),
+      breakpoints: {
+        640: { slidesPerView: 3 },
+        1024: { slidesPerView: 4 },
+        1280: { slidesPerView: 5 },
+      },
+    });
+  });
+
+  // 3) most popular brands
+  document.querySelectorAll('.brands-swiper').forEach((el) => {
+    new Swiper(el, {
+      slidesPerView: 'auto',
+      spaceBetween: 10,
+      freeMode: true,
+      navigation: navOf(el),
+    });
+  });
+</script>
+<button aria-label="بازگشت به بالا" class="hidden fixed bottom-[25px] right-[25px] z-20 w-11 h-11 rounded-full bg-white border border-[#e0e0e0] shadow-lg text-[#555] text-[20px] cursor-pointer" id="float-top">˄</button>
+<div class="fixed bottom-[90px] left-1/2 -translate-x-1/2 z-30 bg-[#3c4b6d] text-white text-[13px] py-[10px] px-5 rounded-lg opacity-0 pointer-events-none transition-opacity duration-300" id="toast"></div>
+<script src="./script.js"></script>
+</body>
+</html>
